@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet Nurbakyt — student, athlete, and future civil engineer.">
+  <meta name="theme-color" content="#101512">
+  <title>About Me — Nurbakyt</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f3ec;
+      --muted: #a7afa5;
+      --lime: #d7ff70;
+      --panel: #1a211c;
+      --line: rgba(235, 243, 224, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 22px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(116, 144, 76, .13), transparent 34%),
+        radial-gradient(ellipse at 90% 86%, rgba(80, 119, 89, .12), transparent 32%),
+        #101512;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .deck {
+      width: min(100%, 1200px);
+    }
+
+    .topbar, .controls, .page-dots {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar {
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 2px 14px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      font-weight: 750;
+      letter-spacing: .08em;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px 7px 3px 7px;
+      background: var(--lime);
+      transform: rotate(-12deg);
+    }
+
+    .slide-count { font-variant-numeric: tabular-nums; }
+
+    .presentation {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(226, 242, 207, .16);
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 88% 4%, rgba(215, 255, 112, .09), transparent 29%),
+        linear-gradient(135deg, #202920 0%, #171e19 56%, #141a16 100%);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .36);
+    }
+
+    .presentation::before {
+      position: absolute;
+      right: -9%;
+      bottom: -48%;
+      width: 50%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(215, 255, 112, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(215, 255, 112, .025), 0 0 0 68px rgba(215, 255, 112, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      padding: clamp(24px, 5.3vw, 72px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(18px);
+      transition: opacity .32s ease, transform .32s ease, visibility .32s;
+    }
+
+    .slide.active {
+      z-index: 1;
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--lime);
+      font-size: clamp(9px, 1vw, 12px);
+      font-weight: 750;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1, h2 {
+      margin-bottom: 16px;
+      font-size: clamp(32px, 5.5vw, 70px);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: var(--lime); }
+
+    .lead {
+      max-width: 580px;
+      margin-bottom: 0;
+      color: #c3cbc0;
+      font-size: clamp(13px, 1.65vw, 20px);
+      line-height: 1.55;
+    }
+
+    .hero {
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+
+    .hero-copy { position: relative; z-index: 1; max-width: 760px; }
+
+    .hero h1 {
+      max-width: 570px;
+      font-size: clamp(38px, 6.7vw, 84px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .pill, .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #e6ecdf;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .pill {
+      padding: 8px 12px;
+      font-size: clamp(10px, 1vw, 12px);
+    }
+
+    .values {
+      grid-template-columns: .9fr 1.1fr;
+      gap: 6%;
+      align-items: center;
+    }
+
+    .quote {
+      position: relative;
+      padding: clamp(20px, 3.2vw, 40px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .035);
+      font-size: clamp(17px, 2.45vw, 30px);
+      font-weight: 620;
+      line-height: 1.48;
+    }
+
+    .quote::before {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--lime);
+      content: "“";
+      font-family: Georgia, serif;
+      font-size: 50px;
+      line-height: .7;
+    }
+
+    .trait-grid, .interest-grid, .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .trait, .interest, .subject, .achievement, .language {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .trait {
+      padding: 15px;
+      color: #e7ece2;
+      font-size: clamp(11px, 1.2vw, 14px);
+    }
+
+    .trait b { display: block; margin-bottom: 5px; color: var(--lime); }
+
+    .interest {
+      min-height: 104px;
+      padding: 17px;
+    }
+
+    .interest-icon {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--lime);
+      font-size: 22px;
+    }
+
+    .interest strong, .subject strong { display: block; font-size: clamp(13px, 1.4vw, 17px); }
+    .interest small, .subject small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+    .subject-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+    .subject {
+      min-height: 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 14px;
+    }
+
+    .subject-number { color: var(--lime); font-size: 11px; letter-spacing: .1em; }
+
+    .achievements {
+      grid-template-columns: .78fr 1.22fr;
+      gap: 6%;
+      align-items: center;
+    }
+
+    .achievement-list { display: grid; gap: 10px; }
+
+    .achievement {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 15px;
+    }
+
+    .achievement-year {
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .08em;
+    }
+
+    .achievement strong { display: block; font-size: clamp(12px, 1.35vw, 16px); }
+    .achievement small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+
+    .dream {
+      grid-template-columns: 1fr .85fr;
+      gap: 8%;
+      align-items: center;
+    }
+
+    .dream-card {
+      position: relative;
+      padding: clamp(22px, 3.3vw, 42px);
+      overflow: hidden;
+      border: 1px solid rgba(215, 255, 112, .28);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(215, 255, 112, .11), rgba(255, 255, 255, .025));
+    }
+
+    .dream-card::after {
+      position: absolute;
+      right: -35px;
+      bottom: -60px;
+      color: rgba(215, 255, 112, .1);
+      content: "⌂";
+      font-size: 190px;
+      line-height: 1;
+    }
+
+    .dream-card h2 {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 12px;
+      font-size: clamp(27px, 4vw, 49px);
+    }
+
+    .dream-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 370px;
+      margin-bottom: 0;
+      color: #c3cbc0;
+      font-size: clamp(12px, 1.4vw, 16px);
+      line-height: 1.55;
+    }
+
+    .language-list { display: grid; gap: 10px; margin-top: 24px; }
+    .language { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+    .language span:last-child { color: var(--lime); font-size: 12px; }
+
+    .controls {
+      justify-content: space-between;
+      gap: 16px;
+      margin: 14px 2px 0;
+    }
+
+    .page-dots { gap: 7px; }
+
+    .dot {
+      width: 24px;
+      height: 5px;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: #465047;
+      cursor: pointer;
+      transition: width .2s ease, background .2s ease;
+    }
+
+    .dot[aria-current="true"] { width: 38px; background: var(--lime); }
+
+    .nav-buttons { display: flex; gap: 8px; }
+
+    .nav-button {
+      min-width: 42px;
+      height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: #1a211c;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+    }
+
+    .nav-button:hover:not(:disabled) { border-color: var(--lime); color: var(--lime); }
+    .nav-button:disabled { opacity: .4; cursor: not-allowed; }
+    button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+    @media (max-width: 700px) {
+      body { padding: 12px; }
+      .topbar { margin-bottom: 9px; font-size: 9px; }
+      .presentation { border-radius: 15px; }
+      .slide { padding: 18px; }
+      .hero h1 { font-size: clamp(28px, 7vw, 48px); }
+      .hero-meta { gap: 5px; margin-top: 12px; }
+      .pill { padding: 5px 8px; }
+      .values, .achievements { grid-template-columns: .85fr 1.15fr; gap: 4%; }
+      .quote { padding: 14px; font-size: clamp(12px, 2.5vw, 18px); }
+      .quote::before { margin-bottom: 4px; font-size: 32px; }
+      .trait-grid, .interest-grid { gap: 7px; margin-top: 14px; }
+      .trait { padding: 9px; font-size: 9px; }
+      .interest { min-height: 75px; padding: 10px; }
+      .interest-icon { margin-bottom: 4px; font-size: 16px; }
+      .interest small, .subject small, .achievement small { font-size: 9px; }
+      .subject-grid { gap: 6px; margin-top: 18px; }
+      .subject { min-height: 88px; padding: 10px 8px; }
+      .achievement-list { gap: 6px; }
+      .achievement { grid-template-columns: 38px 1fr; gap: 6px; padding: 8px; }
+      .achievement-year { font-size: 9px; }
+      .dream { grid-template-columns: 1fr .85fr; gap: 4%; }
+      .dream-card { padding: 17px; }
+      .language-list { gap: 6px; margin-top: 12px; }
+      .language { padding: 8px; font-size: 11px; }
+      .controls { margin-top: 9px; }
+      .nav-button { min-width: 36px; height: 33px; }
+    }
+
+    @media (max-width: 420px) {
+      .slide { padding: 14px; }
+      .hero h1 { font-size: 29px; }
+      .lead { font-size: 11px; }
+      .values, .achievements { grid-template-columns: .78fr 1.22fr; }
+      .eyebrow { margin-bottom: 8px; font-size: 8px; }
+      h2 { margin-bottom: 9px; font-size: 27px; }
+      .quote { font-size: 11px; }
+      .trait { padding: 7px; font-size: 8px; }
+      .subject { min-height: 76px; }
+      .subject strong { font-size: 11px; }
+      .achievement strong { font-size: 10px; }
+      .dream-card h2 { font-size: 23px; }
+      .dream-card p { font-size: 10px; }
+      .language { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> A little about me</div>
+      <div class="slide-count" aria-live="polite"><span id="current-page">01</span> / 06</div>
+    </header>
+
+    <div class="presentation" aria-label="About Nurbakyt, six-page presentation">
+      <section class="slide hero active" aria-label="Page 1: About me">
+        <div class="hero-copy">
+          <p class="eyebrow">01 / About me</p>
+          <h1>Hi, I'm<br><span>Nurbakyt</span>.</h1>
+          <p class="lead">A curious student with big goals, a team-player on and off the field, and always ready to learn something new.</p>
+          <div class="hero-meta">
+            <span class="pill">Student</span>
+            <span class="pill">Athlete</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide values" aria-label="Page 2: My values">
+        <div>
+          <p class="eyebrow">02 / My values</p>
+          <h2>My values</h2>
+          <p class="lead">The qualities I try to bring to every team, challenge, and friendship.</p>
+          <div class="trait-grid">
+            <div class="trait"><b>01</b>Responsibility</div>
+            <div class="trait"><b>02</b>Confidence</div>
+            <div class="trait"><b>03</b>Athletic ability</div>
+            <div class="trait"><b>04</b>Easy to connect with</div>
+          </div>
+        </div>
+        <div class="quote">I am responsible, confident, and athletic. I get along with people easily.</div>
+      </section>
+
+      <section class="slide" aria-label="Page 3: Sports and things I enjoy">
+        <p class="eyebrow">03 / Beyond the classroom</p>
+        <h2>Things I love<br>to do.</h2>
+        <p class="lead">Sport keeps me moving; a good book or adventure movie lets me explore somewhere new.</p>
+        <div class="interest-grid">
+          <div class="interest"><span class="interest-icon" aria-hidden="true">⚽</span><strong>Football</strong><small>Play with the team</small></div>
+          <div class="interest"><span class="interest-icon" aria-hidden="true">🏀</span><strong>Basketball</strong><small>Fast feet, sharp focus</small></div>
+          <div class="interest"><span class="interest-icon" aria-hidden="true">🏐</span><strong>Volleyball</strong><small>Better together</small></div>
+          <div class="interest"><span class="interest-icon" aria-hidden="true">✦</span><strong>Books & adventure films</strong><small>Stories full of discovery</small></div>
+        </div>
+      </section>
+
+      <section class="slide" aria-label="Page 4: Favorite subjects">
+        <p class="eyebrow">04 / Learning</p>
+        <h2>Curiosity is<br>my compass.</h2>
+        <p class="lead">My favorite subjects help me understand how the world works — from its numbers and forces to its stories and places.</p>
+        <div class="subject-grid">
+          <div class="subject"><span class="subject-number">01</span><strong>Mathematics</strong><small>Patterns & problem-solving</small></div>
+          <div class="subject"><span class="subject-number">02</span><strong>Physics</strong><small>How things work</small></div>
+          <div class="subject"><span class="subject-number">03</span><strong>Geography</strong><small>People & places</small></div>
+          <div class="subject"><span class="subject-number">04</span><strong>Literature</strong><small>Ideas & imagination</small></div>
+        </div>
+      </section>
+
+      <section class="slide achievements" aria-label="Page 5: Achievements">
+        <div>
+          <p class="eyebrow">05 / Moments I'm proud of</p>
+          <h2>Small steps.<br>Big progress.</h2>
+          <p class="lead">Every result reminds me that practice, persistence, and teamwork pay off.</p>
+        </div>
+        <div class="achievement-list">
+          <article class="achievement">
+            <span class="achievement-year">GRADE 7</span>
+            <div><strong>3rd place · Olympiad Final</strong><small>Geography</small></div>
+          </article>
+          <article class="achievement">
+            <span class="achievement-year">GRADE 8</span>
+            <div><strong>3rd place · Olympiad Final</strong><small>Geography</small></div>
+          </article>
+          <article class="achievement">
+            <span class="achievement-year">FOOTBALL</span>
+            <div><strong>Regional football champion</strong><small>A team achievement I'm proud of</small></div>
+          </article>
+          <article class="achievement">
+            <span class="achievement-year">GRADES 1–6</span>
+            <div><strong>Olympiad placements</strong><small>Many achievements across Grades 1–6</small></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide dream" aria-label="Page 6: My dream and languages">
+        <div class="dream-card">
+          <p class="eyebrow">06 / Looking ahead</p>
+          <h2>Building a better future.</h2>
+          <p>My dream is to become a civil engineer — designing and building places that help communities grow.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Languages I speak</p>
+          <h2>Many voices,<br>one direction.</h2>
+          <div class="language-list">
+            <div class="language"><span>Kazakh</span><span>Fluent</span></div>
+            <div class="language"><span>English</span><span>B2</span></div>
+            <div class="language"><span>Turkish</span><span>Conversational</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="controls" aria-label="Presentation navigation">
+      <div class="page-dots" aria-label="Choose a page">
+        <button class="dot" type="button" aria-label="Go to page 1" aria-current="true"></button>
+        <button class="dot" type="button" aria-label="Go to page 2" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to page 3" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to page 4" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to page 5" aria-current="false"></button>
+        <button class="dot" type="button" aria-label="Go to page 6" aria-current="false"></button>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-button" id="previous" type="button" aria-label="Previous page" disabled>←</button>
+        <button class="nav-button" id="next" type="button" aria-label="Next page">Next →</button>
+      </div>
+    </nav>
+  </main>
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const dots = Array.from(document.querySelectorAll(".dot"));
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      const currentPage = document.getElementById("current-page");
+      let activeIndex = 0;
+
+      function showPage(index) {
+        activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle("active", i === activeIndex);
+          slide.setAttribute("aria-hidden", String(i !== activeIndex));
+        });
+        dots.forEach(function (dot, i) {
+          dot.setAttribute("aria-current", String(i === activeIndex));
+        });
+        currentPage.textContent = String(activeIndex + 1).padStart(2, "0");
+        previous.disabled = activeIndex === 0;
+        next.disabled = activeIndex === slides.length - 1;
+        next.textContent = activeIndex === slides.length - 1 ? "The end" : "Next →";
+      }
+
+      previous.addEventListener("click", function () { showPage(activeIndex - 1); });
+      next.addEventListener("click", function () { showPage(activeIndex + 1); });
+      dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () { showPage(i); });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") showPage(activeIndex + 1);
+        if (event.key === "ArrowLeft") showPage(activeIndex - 1);
+      });
+      showPage(0);
+    }());
+  </script>
+</body>
+</html>
